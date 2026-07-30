@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #4f46e5; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9fafb; padding: 20px; margin: 20px 0; }
+        .task-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #4f46e5; }
+        .button { display: inline-block; background: #4f46e5; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin: 15px 0; }
+        .footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Task Assigned</h1>
+        </div>
+        
+        <div class="content">
+            <p>Hi {{ employee.first_name|default:employee.username }},</p>
+            
+            <p><strong>{{ boss.first_name|default:boss.username }}</strong> has assigned you a new task:</p>
+            
+            <div class="task-details">
+                <h2>{{ task.title }}</h2>
+                <p><strong>Description:</strong></p>
+                <p>{{ task.description|linebreaks|default:"No description provided." }}</p>
+                
+                {% if task.due_date %}
+                <p><strong>Due Date:</strong> {{ task.due_date|date:"F j, Y" }}</p>
+                {% endif %}
+                
+                <p><strong>Status:</strong> {{ task.get_status_display }}</p>
+            </div>
+            
+            <a href="{{ frontend_url }}/dashboard" class="button">View Task in Dashboard</a>
+            
+            <p>Please review the task and start working on it at your earliest convenience.</p>
+        </div>
+        
+        <div class="footer">
+            <p>This is an automated email from TaskManager. Please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

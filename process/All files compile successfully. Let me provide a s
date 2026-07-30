@@ -1,0 +1,75 @@
+All files compile successfully. Let me provide a summary of all the changes made:
+
+## Summary
+
+I have successfully implemented the password reset functionality for the Django backend. Here's what was done:
+
+### 1. Updated `users/serializers.py`
+Added:
+- **`validate_password_strength()`** - A reusable function that validates password strength with requirements:
+  - Minimum 8 characters
+  - At least 1 uppercase letter
+  - At least 1 lowercase letter
+  - At least 1 digit
+  - At least 1 special character
+- **`PasswordResetRequestSerializer`** - Validates email input for password reset requests
+- **`PasswordResetConfirmSerializer`** - Validates uidb64, token, and new_password (with strength validation)
+
+### 2. Updated `users/views.py`
+Added:
+- **`PasswordResetRequestView`** (POST `/api/password-reset/`):
+  - Accepts email address
+  - Generates password reset token using Django's `PasswordResetTokenGenerator`
+  - Sends email with reset link (both HTML and text versions)
+  - Returns 200 even if email not found (security best practice)
+  - Uses Django's `send_mail` with rendered templates
+  
+- **`PasswordResetConfirmView`** (POST `/api/password-reset/confirm/`):
+  - Accepts uidb64, token, and new_password
+  - Validates the token using Django's token generator
+  - Updates user password with `set_password()` (properly hashed)
+  - Returns appropriate success/error responses
+
+### 3. Updated `users/urls.py`
+Added two new URL patterns:
+- `path('password-reset/', PasswordResetRequestView.as_view())`
+- `path('password-reset/confirm/', PasswordResetConfirmView.as_view())`
+
+### 4. Created Email Templates
+- **`users/templates/users/emails/password_reset.txt`** - Plain text email template
+- **`users/templates/users/emails/password_reset.html`** - HTML email template with professional styling
+- Both templates include the reset link with token and expiration notice
+
+### 5. Updated `core/settings.py`
+Added:
+- **`PASSWORD_RESET_TIMEOUT`** - Configurable timeout (default: 24 hours = 86400 seconds)
+- **`FRONTEND_URL`** - Frontend URL for reset links (default: `http://localhost:3000`)
+- **`EMAIL_BACKEND`** - Configurable email backend (default: console for development)
+- **`DEFAULT_FROM_EMAIL`** - Sender email address
+- **`AUTH_PASSWORD_VALIDATORS`** - Django's built-in password validators
+
+### Security Features Implemented:
+1. **Token-based reset** using Django's `PasswordResetTokenGenerator` (secure, time-limited tokens)
+2. **Email enumeration prevention** - Returns 200 even if email doesn't exist
+3. **Base64 encoding** of user IDs in URLs
+4. **Password strength validation** with clear error messages
+5. **Proper password hashing** using `set_password()`
+6. **Configurable token timeout** (default 24 hours)
+7. **Both HTML and text email templates** for maximum compatibility
+
+### Environment Variables (add to `.env`):
+```env
+# Password Reset
+PASSWORD_RESET_TIMEOUT=86400
+FRONTEND_URL=http://localhost:3000
+DEFAULT_FROM_EMAIL=noreply@usermanagement.com
+EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+
+# For production SMTP:
+# EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+# EMAIL_HOST=smtp.gmail.com
+# EMAIL_PORT=587
+# EMAIL_USE_TLS=True
+# EMAIL_HOST_USER=your-email@gmail.com
+# EMAIL_HOST_PASSWORD=your-app-password
+```

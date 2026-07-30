@@ -1,0 +1,33 @@
+# Frontend (Next.js)
+/frontend/node_modules/
+/frontend/.next/
+/frontend/.pnp
+/frontend/.pnp.*
+/frontend/.yarn/*
+!/frontend/.yarn/patches
+!/frontend/.yarn/plugins
+!/frontend/.yarn/releases
+!/frontend/.yarn/versions
+/frontend/coverage
+/frontend/.env*
+/frontend/*.tsbuildinfo
+/frontend/next-env.d.ts
+
+# Backend (Django)
+/backend/venv/
+/backend/venv_new/
+/backend/__pycache__/
+/backend/*.pyc
+/backend/*.pyo
+/backend/.env
+/backend/media/  # Optional: if you don't want to commit uploaded files
+/backend/staticfiles/  # If using collectstatic
+
+# General
+.DS_Store
+*.log
+*.tmp
+.vscode/
+.idea/
+/.claude
+/.trae

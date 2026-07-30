@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #f59e0b; color: white; padding: 20px; text-align: center; }
+        .content { background: #f9fafb; padding: 20px; margin: 20px 0; }
+        .task-details { background: white; padding: 15px; margin: 15px 0; border-left: 4px solid #f59e0b; }
+        .submission-notes { background: #fffbeb; padding: 15px; margin: 15px 0; border: 1px solid #f59e0b; }
+        .button { display: inline-block; background: #f59e0b; color: white; padding: 12px 24px; text-decoration: none; border-radius: 5px; margin: 15px 0; }
+        .footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Task Submitted for Review</h1>
+        </div>
+        
+        <div class="content">
+            <p>Hi {{ boss.first_name|default:boss.username }},</p>
+            
+            <p><strong>{{ employee.first_name|default:employee.username }}</strong> has submitted a task for your review:</p>
+            
+            <div class="task-details">
+                <h2>{{ task.title }}</h2>
+                <p><strong>Submitted:</strong> {{ task.submitted_at|date:"F j, Y at g:i A" }}</p>
+            </div>
+            
+            {% if task.submission_notes %}
+            <div class="submission-notes">
+                <h3>Submission Notes:</h3>
+                <p>{{ task.submission_notes|linebreaks }}</p>
+            </div>
+            {% endif %}
+            
+            <a href="{{ frontend_url }}/dashboard" class="button">Review Task</a>
+            
+            <p>Please review the submission and mark the task as complete if everything looks good.</p>
+        </div>
+        
+        <div class="footer">
+            <p>This is an automated email from TaskManager. Please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>
